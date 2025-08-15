@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Log In Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #111;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --glass-blur: blur(16px);
+      --white: #ffffff;
+      --gray: #ccc;
+      --accent: #2ecc71;
+      --accent-hover: #27ae60;
+      --danger: #e74c3c;
+      --warn: #f39c12;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--white);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .container {
+      background: var(--card-bg);
+      backdrop-filter: var(--glass-blur);
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .input-group {
+      position: relative;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 40px 12px 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+      background: #f1f1f1;
+      color: #000;
+      outline: none;
+      transition: 0.2s ease;
+    }
+
+    input:focus {
+      background: #fff;
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .view-icon {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 18px;
+      color: #333;
+      user-select: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      background-color: var(--accent);
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background-color: var(--accent-hover);
+      transform: scale(1.02);
+    }
+
+    .link {
+      display: block;
+      margin-top: 12px;
+      cursor: pointer;
+      font-size: 13px;
+      text-decoration: underline;
+      color: var(--gray);
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.4);
+      text-align: center;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* ====== POPUP NOTIFICATIONS ======= */
+    .popup {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 15px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: white;
+      opacity: 0;
+      z-index: 999;
+      pointer-events: none;
+      animation: slideFade 0.4s ease forwards;
+    }
+
+    .success { background-color: var(--accent); }
+    .error { background-color: var(--danger); }
+    .warning { background-color: var(--warn); }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translate(-50%, -20px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN / REGISTER FORM -->
+<div class="container" id="authContainer">
+  <h2 id="formTitle">Login</h2>
+  <input type="text" id="username" placeholder="Username" />
+  <div class="input-group">
+    <input type="password" id="password" placeholder="Password" />
+    <span class="view-icon" 
+          onmousedown="showPassword()" 
+          onmouseup="hidePassword()" 
+          onmouseleave="hidePassword()" 
+          ontouchstart="showPassword()" 
+          ontouchend="hidePassword()">👁️</span>
+  </div>
+  <button id="authBtn" onclick="authenticate()">Login</button>
+  <span class="link" onclick="toggleForm()" id="toggleText">
+    Don't have an account? Register
+  </span>
+</div>
+
+<!-- SECURE PAGE -->
+<div class="container" id="securePage" style="display: none;">
+  <h2>Welcome 🎉</h2>
+  <p id="welcomeUser"></p>
+  <button onclick="logout()" style="background-color: var(--danger);">Logout</button>
+</div>
+
+<!-- POPUP PLACEHOLDER -->
+<div id="popup" class="popup"></div>
+
+<footer>
+  Created by Aaditya Singh from Galgotias University for Oasis Internship &copy; 2025
+</footer>
+
+<script>
+  let isLogin = true;
+
+  function toggleForm() {
+    isLogin = !isLogin;
+    document.getElementById("formTitle").innerText = isLogin ? "Login" : "Register";
+    document.getElementById("authBtn").innerText = isLogin ? "Login" : "Register";
+    document.getElementById("toggleText").innerText = isLogin
+      ? "Don't have an account? Register"
+      : "Already have an account? Login";
+  }
+
+  function authenticate() {
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    if (!username || !password) {
+      showPopup("Please fill in all fields!", "warning");
+      return;
+    }
+
+    if (isLogin) {
+      const storedUser = JSON.parse(localStorage.getItem(username));
+      if (storedUser && storedUser.password === password) {
+        sessionStorage.setItem("loggedInUser", username);
+        showSecurePage(username);
+        showPopup("Login successful!", "success");
+      } else {
+        showPopup("Invalid username or password!", "error");
+      }
+    } else {
+      if (localStorage.getItem(username)) {
+        showPopup("Username already exists!", "error");
+        return;
+      }
+      localStorage.setItem(username, JSON.stringify({ password }));
+      showPopup("Registration successful! Please login.", "success");
+      toggleForm();
+    }
+  }
+
+  function showSecurePage(username) {
+    document.getElementById("authContainer").style.display = "none";
+    document.getElementById("securePage").style.display = "block";
+    document.getElementById("welcomeUser").innerText = `Hello, ${username}!`;
+  }
+
+  function logout() {
+    sessionStorage.removeItem("loggedInUser");
+    document.getElementById("securePage").style.display = "none";
+    document.getElementById("authContainer").style.display = "block";
+    showPopup("You have been logged out.", "warning");
+  }
+
+  function showPassword() {
+    document.getElementById("password").type = "text";
+  }
+
+  function hidePassword() {
+    document.getElementById("password").type = "password";
+  }
+
+  function showPopup(message, type) {
+    const popup = document.getElementById("popup");
+    popup.textContent = message;
+    popup.className = `popup ${type}`;
+    popup.style.opacity = 1;
+
+    setTimeout(() => {
+      popup.style.opacity = 0;
+    }, 2500);
+  }
+
+  window.onload = () => {
+    const loggedInUser = sessionStorage.getItem("loggedInUser");
+    if (loggedInUser) {
+      showSecurePage(loggedInUser);
+    }
+  };
+</script>
+
+</body>
+</html>
