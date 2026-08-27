@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8A73FF"/>
+      <stop offset="100%" stop-color="#9B85FF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect x="0" y="0" width="192" height="192" rx="40" fill="#0D1017"/>
+
+  <!-- Rounded square badge -->
+  <rect x="26" y="26" width="140" height="140" rx="32" fill="url(#shieldGradient)"/>
+
+  <!-- Shield outline -->
+  <path d="M96 46
+           L134 60
+           V96
+           C134 122 118 140 96 150
+           C74 140 58 122 58 96
+           V60
+           Z"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="7"
+        stroke-linejoin="round"
+        stroke-linecap="round"/>
+
+  <!-- Checkmark -->
+  <path d="M79 97 L92 110 L116 82"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="8"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+</svg>
