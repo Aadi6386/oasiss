@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <meta
+    name="description"
+    content="A modern client-side authentication experience built with HTML, CSS and JavaScript."
+  />
+
+  <meta name="theme-color" content="#08090d" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Vault — Secure Access" />
+  <meta
+    property="og:description"
+    content="A modern client-side authentication experience built with HTML, CSS and JavaScript."
+  />
+  <meta property="og:image" content="assets/images/preview.png" />
+  <meta property="og:url" content="https://aadi6386.github.io/Authorization-Page/" />
+
+  <title>Vault — Secure Access</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+</head>
+
+<body>
+
+  <!-- =========================
+       BACKGROUND
+  ========================== -->
+
+  <div class="background" aria-hidden="true">
+    <div class="noise"></div>
+    <div class="grid"></div>
+
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+    <div class="orb orb-three"></div>
+  </div>
+
+
+  <!-- =========================
+       MAIN APPLICATION
+  ========================== -->
+
+  <main class="app-shell">
+
+
+    <!-- =========================
+         BRAND PANEL
+    ========================== -->
+
+    <section class="brand-panel">
+
+      <div>
+
+        <div class="brand">
+          <div class="brand-logo">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/>
+              <path d="M9.5 12l1.7 1.7 3.6-3.6"/>
+            </svg>
+          </div>
+
+          <span>VAULT</span>
+        </div>
+
+
+        <div class="hero-copy">
+
+          <div class="eyebrow">
+            AUTHENTICATION SYSTEM
+          </div>
+
+          <h1>
+            Your access.
+            <span>Your control.</span>
+          </h1>
+
+          <p>
+            A polished authentication experience designed around
+            clarity, security-conscious UX and modern interface
+            principles.
+          </p>
+
+        </div>
+
+
+        <div class="feature-list">
+
+          <div class="feature">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/>
+                <path d="M9.5 12l1.7 1.7 3.6-3.6"/>
+              </svg>
+            </div>
+
+            <div>
+              <strong>Security-conscious</strong>
+              <span>Passwords are hashed before storage.</span>
+            </div>
+          </div>
+
+
+          <div class="feature">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <path d="M8 9h8M8 13h5"/>
+              </svg>
+            </div>
+
+            <div>
+              <strong>Built for the browser</strong>
+              <span>No frameworks or dependencies required.</span>
+            </div>
+          </div>
+
+
+          <div class="feature">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <path d="M4 12a8 8 0 0114.9-4"/>
+                <path d="M20 4v5h-5"/>
+                <path d="M20 12a8 8 0 01-14.9 4"/>
+                <path d="M4 20v-5h5"/>
+              </svg>
+            </div>
+
+            <div>
+              <strong>Persistent sessions</strong>
+              <span>Remember-me and session controls included.</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="brand-footer">
+
+        <div class="system-status">
+          <span class="status-dot"></span>
+          System operational
+        </div>
+
+        <span>
+          AUTH v2.0.0
+        </span>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         AUTHENTICATION PANEL
+    ========================== -->
+
+    <section class="auth-panel">
+
+      <div class="auth-content" id="authContent">
+
+        <div class="auth-topbar">
+
+          <button
+            class="icon-button"
+            id="themeToggle"
+            type="button"
+            aria-label="Toggle theme"
+          >
+            <svg
+              class="moon-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M21 12.8A8.5 8.5 0 1111.2 3 6.7 6.7 0 0021 12.8z"/>
+            </svg>
+
+            <svg
+              class="sun-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+          </button>
+
+        </div>
+
+
+        <!-- =========================
+             HEADER
+        ========================== -->
+
+        <div class="auth-header">
+
+          <div class="mini-badge">
+            <span></span>
+            Secure workspace
+          </div>
+
+          <h2 id="formTitle">
+            Welcome back
+          </h2>
+
+          <p id="formSubtitle">
+            Sign in to continue to your workspace.
+          </p>
+
+        </div>
+
+
+        <!-- =========================
+             AUTH TABS
+        ========================== -->
+
+        <div class="auth-tabs">
+
+          <button
+            class="auth-tab active"
+            id="loginTab"
+            type="button"
+          >
+            Sign in
+          </button>
+
+          <button
+            class="auth-tab"
+            id="registerTab"
+            type="button"
+          >
+            Create account
+          </button>
+
+        </div>
+
+
+        <!-- =========================
+             FORM
+        ========================== -->
+
+        <form id="authForm" novalidate>
+
+          <!-- Username -->
+
+          <div class="field">
+
+            <label for="username">
+              Username
+            </label>
+
+            <div class="input-wrapper">
+
+              <svg
+                class="field-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M20 21a8 8 0 00-16 0"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+
+              <input
+                type="text"
+                id="username"
+                name="username"
+                autocomplete="username"
+                placeholder="Enter your username"
+                maxlength="24"
+                required
+                aria-invalid="false"
+                aria-describedby="usernameError"
+              />
+
+            </div>
+
+            <div class="field-error" id="usernameError" aria-live="polite"></div>
+
+          </div>
+
+
+          <!-- Email -->
+
+          <div
+            class="field register-only"
+            id="emailField"
+          >
+
+            <label for="email">
+              Email address
+            </label>
+
+            <div class="input-wrapper">
+
+              <svg
+                class="field-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="M3 7l9 6 9-6"/>
+              </svg>
+
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                maxlength="80"
+                aria-invalid="false"
+                aria-describedby="emailError"
+              />
+
+            </div>
+
+            <div class="field-error" id="emailError" aria-live="polite"></div>
+
+          </div>
+
+
+          <!-- Password -->
+
+          <div class="field">
+
+            <div class="label-row">
+
+              <label for="password">
+                Password
+              </label>
+
+              <button
+                class="forgot-button"
+                id="forgotPassword"
+                type="button"
+              >
+                Forgot password?
+              </button>
+
+            </div>
+
+            <div class="input-wrapper">
+
+              <svg
+                class="field-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <rect x="4" y="10" width="16" height="11" rx="2"/>
+                <path d="M8 10V7a4 4 0 018 0v3"/>
+              </svg>
+
+              <input
+                type="password"
+                id="password"
+                name="password"
+                autocomplete="current-password"
+                placeholder="Enter your password"
+                maxlength="72"
+                required
+                aria-invalid="false"
+                aria-describedby="passwordError"
+              />
+
+              <button
+                class="password-toggle"
+                id="passwordToggle"
+                type="button"
+                aria-label="Show password"
+              >
+                <svg
+                  id="eyeOpen"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/>
+                  <circle cx="12" cy="12" r="2.5"/>
+                </svg>
+
+                <svg
+                  id="eyeClosed"
+                  class="hidden"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path d="M3 3l18 18"/>
+                  <path d="M10.6 6.2A9.8 9.8 0 0112 6c6.5 0 10 6 10 6a17.6 17.6 0 01-3.1 3.7"/>
+                  <path d="M6.2 6.2C3.4 8.2 2 12 2 12s3.5 6 10 6a9.7 9.7 0 004-.8"/>
+                </svg>
+
+              </button>
+
+            </div>
+
+            <div class="caps-hint hidden" id="capsHint" role="status">
+              Caps Lock is on
+            </div>
+
+            <div
+              class="password-strength register-only"
+              id="strengthContainer"
+            >
+
+              <div class="strength-bars">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <div
+                class="strength-label"
+                id="strengthLabel"
+              >
+                Password strength
+              </div>
+
+            </div>
+
+            <div class="field-error" id="passwordError" aria-live="polite"></div>
+
+          </div>
+
+
+          <!-- Confirm Password -->
+
+          <div
+            class="field register-only"
+            id="confirmField"
+          >
+
+            <label for="confirmPassword">
+              Confirm password
+            </label>
+
+            <div class="input-wrapper">
+
+              <svg
+                class="field-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M20 7L9 18l-5-5"/>
+              </svg>
+
+              <input
+                type="password"
+                id="confirmPassword"
+                autocomplete="new-password"
+                placeholder="Repeat your password"
+                maxlength="72"
+                aria-invalid="false"
+                aria-describedby="confirmError"
+              />
+
+            </div>
+
+            <div
+              class="field-error"
+              id="confirmError"
+              aria-live="polite"
+            ></div>
+
+          </div>
+
+
+          <!-- Options -->
+
+          <div class="form-options">
+
+            <label class="remember">
+
+              <input
+                type="checkbox"
+                id="rememberMe"
+              />
+
+              <span class="custom-check"></span>
+
+              <span>
+                Remember me
+              </span>
+
+            </label>
+
+            <span class="demo-label">
+              Frontend demo
+            </span>
+
+          </div>
+
+
+          <!-- Submit -->
+
+          <button
+            class="primary-button"
+            id="submitButton"
+            type="submit"
+          >
+
+            <span id="buttonText">
+              Sign in
+            </span>
+
+            <span
+              class="button-spinner hidden"
+              id="buttonSpinner"
+            ></span>
+
+            <svg
+              id="buttonArrow"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M5 12h14"/>
+              <path d="M13 6l6 6-6 6"/>
+            </svg>
+
+          </button>
+
+        </form>
+
+
+        <div class="auth-disclaimer">
+          By continuing, you agree to the demo
+          <button type="button" id="termsButton">
+            Terms
+          </button>
+          and
+          <button type="button" id="privacyButton">
+            Privacy Policy
+          </button>.
+        </div>
+
+      </div>
+
+
+      <!-- =========================
+           AUTHENTICATED DASHBOARD
+      ========================== -->
+
+      <div
+        class="dashboard"
+        id="dashboard"
+      >
+
+        <div class="dashboard-top">
+
+          <button
+            class="icon-button"
+            id="dashboardThemeToggle"
+            type="button"
+            aria-label="Toggle theme"
+          >
+            <svg
+              class="moon-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M21 12.8A8.5 8.5 0 1111.2 3 6.7 6.7 0 0021 12.8z"/>
+            </svg>
+
+            <svg
+              class="sun-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+          </button>
+
+        </div>
+
+
+        <div class="profile-avatar" id="profileAvatar">
+          A
+        </div>
+
+        <div class="dashboard-heading">
+
+          <div class="mini-badge success-badge">
+            <span></span>
+            Authenticated
+          </div>
+
+          <h2>
+            Welcome back,
+            <span id="dashboardName">
+              Aaditya
+            </span>.
+          </h2>
+
+          <p>
+            Your workspace is ready.
+          </p>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+
+          <div class="info-card">
+
+            <span class="info-label">
+              USERNAME
+            </span>
+
+            <strong id="profileUsername">
+              —
+            </strong>
+
+          </div>
+
+
+          <div class="info-card">
+
+            <span class="info-label">
+              ACCOUNT
+            </span>
+
+            <strong>
+              Active
+            </strong>
+
+          </div>
+
+
+          <div class="info-card">
+
+            <span class="info-label">
+              SESSION
+            </span>
+
+            <strong id="sessionStatus">
+              Persistent
+            </strong>
+
+          </div>
+
+
+          <div class="info-card">
+
+            <span class="info-label">
+              VERSION
+            </span>
+
+            <strong>
+              2.0.0
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <div class="dashboard-message">
+
+          <div class="message-icon">
+            ✓
+          </div>
+
+          <div>
+            <strong>
+              Authentication successful
+            </strong>
+
+            <span>
+              This protected state is maintained using
+              browser session storage.
+            </span>
+          </div>
+
+        </div>
+
+
+        <button
+          class="logout-button"
+          id="logoutButton"
+          type="button"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M10 17l5-5-5-5"/>
+            <path d="M15 12H3"/>
+            <path d="M21 19V5a2 2 0 00-2-2h-6"/>
+          </svg>
+
+          Sign out
+
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================
+       MODAL
+  ========================== -->
+
+  <div
+    class="modal-backdrop"
+    id="modalBackdrop"
+    aria-hidden="true"
+  >
+
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+
+      <button
+        class="modal-close"
+        id="modalClose"
+        type="button"
+        aria-label="Close modal"
+      >
+        ×
+      </button>
+
+      <div class="modal-icon">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+        >
+          <rect x="4" y="10" width="16" height="11" rx="2"/>
+          <path d="M8 10V7a4 4 0 018 0v3"/>
+        </svg>
+      </div>
+
+      <h3 id="modalTitle">
+        Password recovery
+      </h3>
+
+      <p id="modalDescription">
+        Enter your registered username. This demo will
+        guide you through the recovery flow.
+      </p>
+
+      <div
+        id="recoveryContent"
+        class="recovery-content"
+      >
+
+        <input
+          type="text"
+          id="recoveryUsername"
+          placeholder="Your username"
+          autocomplete="username"
+        />
+
+        <button
+          class="primary-button"
+          id="recoveryButton"
+          type="button"
+        >
+          Continue
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       TOAST
+  ========================== -->
+
+  <div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+  >
+
+    <div
+      class="toast-icon"
+      id="toastIcon"
+    >
+      ✓
+    </div>
+
+    <div class="toast-content">
+      <strong id="toastTitle">
+        Success
+      </strong>
+
+      <span id="toastMessage">
+        Operation completed.
+      </span>
+    </div>
+
+    <button
+      class="toast-close"
+      id="toastClose"
+      type="button"
+      aria-label="Close notification"
+    >
+      ×
+    </button>
+
+  </div>
+
+
+  <footer class="page-footer">
+    Built by Aaditya Singh · Authorization Page 2.0.0
+  </footer>
+
+
+  <script src="assets/js/app.js"></script>
+
+</body>
+</html>
